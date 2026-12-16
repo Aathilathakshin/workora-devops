@@ -1,68 +1,106 @@
-# Notes app: Workora DevOps starter
 
-A small Python web app for Workora DevOps Tasks 1 to 6. It keeps short notes and counts visits.
-It is made up for practice.
+# Workora Notes App
 
-## Run it on your computer
+A simple Flask-based Notes Application developed as part of the Workora DevOps internship task.
 
-You need Python 3.10 or newer.
+## Features
 
+- Home page
+- About page
+- Health check endpoint
+- Application version endpoint
+- Visit counter
+- Create notes
+- List all notes
+- Get a note by ID
+- Delete a note
+- Input validation
+
+## Technologies Used
+
+- Python
+- Flask
+- Pytest
+- Git
+- GitHub
+
+## Project Structure
+
+```text
+notes-app/
+│
+├── app.py
+├── tests/
+│   └── test_app.py
+├── requirements.txt
+├── pytest.ini
+├── .flake8
+├── .gitignore
+└── README.md
 ```
+
+## Installation
+
+Create a virtual environment:
+
+```bash
 python -m venv .venv
-.venv\Scripts\activate            (Windows)
-source .venv/bin/activate         (Mac or Linux)
-pip install -r requirements.txt -r requirements-dev.txt
+```
+
+Activate the environment on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Run the Application
+
+```bash
 python app.py
 ```
 
-Then open http://localhost:8000
+Open in browser:
 
-## Check it
+http://127.0.0.1:8000
 
-```
-pytest
-flake8
-```
+## Run Tests
 
-Both should pass before you change anything.
-
-## Routes
-
-| Route | What it does |
-|---|---|
-| `GET /` | Home page |
-| `GET /health` | Returns `{"status": "ok"}` and whether Redis is connected |
-| `GET /version` | Returns the release number from `APP_VERSION` |
-| `GET /visits` | Adds one to the visit counter and shows it |
-| `GET /api/notes` | Lists all notes |
-| `POST /api/notes` | Adds a note: `{"text": "Buy milk"}` (1 to 200 characters) |
-| `GET /api/notes/<id>` | Shows one note |
-| `DELETE /api/notes/<id>` | Deletes a note |
-
-Try it from a second terminal:
-
-```
-curl -X POST -H "Content-Type: application/json" -d "{\"text\": \"Buy milk\"}" http://localhost:8000/api/notes
-curl http://localhost:8000/api/notes
+```bash
+python -m pytest
 ```
 
-Notes are kept in memory, so they disappear when the app restarts. That is on purpose: the
-visit counter is the part you make permanent with Redis in Task 3.
+## API Endpoints
 
-## Settings
-
-The app reads its settings from environment variables:
-
-| Variable | Default | Used for |
+| Method | Endpoint | Description |
 |---|---|---|
-| `PORT` | `8000` | The port the app listens on |
-| `APP_VERSION` | `dev` | The release number shown on `/version` (Task 4) |
-| `REDIS_URL` | not set | For example `redis://redis:6379/0`. Without it, visits are counted in memory (Task 3) |
+| GET | / | Home page |
+| GET | /about | About page |
+| GET | /health | Health status |
+| GET | /version | App version |
+| GET | /visits | Visit counter |
+| GET | /api/notes | List notes |
+| POST | /api/notes | Create note |
+| GET | /api/notes/1 | Get note |
+| DELETE | /api/notes/1 | Delete note |
 
-## What is not here yet
+## Git Workflow
 
-- No `Dockerfile`, `.dockerignore` or `compose.yaml` (Task 3)
-- No GitHub Actions workflows (Tasks 2 and 4)
-- No Kubernetes or Terraform files (Tasks 5 and 6)
+- Main branch is used for stable code.
+- Feature branches are used for development.
+- Changes are submitted through Pull Requests.
+- Pull Requests are reviewed before merging.
+- Merge conflicts are resolved before merging.
 
-You write these yourself. Never commit passwords, tokens or a real `.env` file.
+## Project Status
+
+Updated by the Workora development team.
+
+## Author
+
+Workora DevOps Intern
