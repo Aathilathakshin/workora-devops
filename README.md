@@ -66,3 +66,5 @@ The app reads its settings from environment variables:
 - No Kubernetes or Terraform files (Tasks 5 and 6)
 
 You write these yourself. Never commit passwords, tokens or a real `.env` file.
+
+Project Status: Developed by the Workora DevOps team.
