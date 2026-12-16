@@ -28,7 +28,6 @@ A simple Flask-based Notes Application developed as part of the Workora DevOps i
 
 ```text
 notes-app/
-│
 ├── app.py
 ├── tests/
 │   └── test_app.py
@@ -82,7 +81,7 @@ python -m pytest
 | GET | / | Home page |
 | GET | /about | About page |
 | GET | /health | Health status |
-| GET | /version | App version |
+| GET | /version | Application version |
 | GET | /visits | Visit counter |
 | GET | /api/notes | List notes |
 | POST | /api/notes | Create note |
@@ -96,6 +95,12 @@ python -m pytest
 - Changes are submitted through Pull Requests.
 - Pull Requests are reviewed before merging.
 - Merge conflicts are resolved before merging.
+
+## Conflict Resolution
+
+A merge conflict occurred because two feature branches modified the same project status line in README.md.
+
+The conflict was resolved by keeping the final project information and removing all Git conflict markers.
 
 ## Project Status
 
