@@ -104,3 +104,18 @@ Updated by the Workora development team.
 ## Author
 
 Workora DevOps Intern
+## Team Workflow
+
+This project follows a collaborative Git workflow.
+
+- Developers create separate feature branches.
+- Changes are committed with meaningful messages.
+- Pull Requests are created for code reviews.
+- Merge conflicts are resolved before merging.
+- Approved changes are merged into the main branch.
+- Merged branches are deleted after completion.
+- Version tags are used to identify releases.
+
+### Release
+
+Current version: `v1.0.0`
