@@ -60,3 +60,9 @@ def test_visits_are_counted_in_memory_without_redis(client):
     second = client.get("/visits").get_json()
     assert second["visits"] == first["visits"] + 1
     assert first["storage"].startswith("memory")
+
+def test_about_page_loads(client):
+    response = client.get("/about")
+    assert response.status_code == 200
+    assert b"About Workora Notes App" in response.data
+   
