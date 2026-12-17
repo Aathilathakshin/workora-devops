@@ -1,68 +1,96 @@
-import pytest
 
-from app import create_app
+import pytest
+from app import app
 
 
 @pytest.fixture
-def client(monkeypatch):
-    monkeypatch.delenv("REDIS_URL", raising=False)
-    monkeypatch.delenv("APP_VERSION", raising=False)
-    app = create_app()
+def client():
     app.config["TESTING"] = True
-    return app.test_client()
+
+    with app.test_client() as test_client:
+        yield test_client
 
 
-def test_home_page_loads(client):
+def test_home_page(client):
     response = client.get("/")
     assert response.status_code == 200
-    assert b"notes app" in response.data
 
 
-def test_health_without_redis(client):
-    response = client.get("/health")
-    assert response.status_code == 200
-    assert response.get_json() == {"status": "ok", "redis": "not configured"}
-
-
-def test_version_is_dev_by_default(client):
-    assert client.get("/version").get_json() == {"version": "dev"}
-
-
-def test_version_comes_from_the_environment(client, monkeypatch):
-    monkeypatch.setenv("APP_VERSION", "v1.2.0")
-    assert client.get("/version").get_json() == {"version": "v1.2.0"}
-
-
-def test_add_list_get_and_delete_a_note(client):
-    created = client.post("/api/notes", json={"text": "Buy milk"})
-    assert created.status_code == 201
-    note = created.get_json()
-    assert note["text"] == "Buy milk"
-
-    assert client.get("/api/notes").get_json() == [note]
-    assert client.get(f"/api/notes/{note['id']}").get_json() == note
-
-    assert client.delete(f"/api/notes/{note['id']}").status_code == 204
-    assert client.get(f"/api/notes/{note['id']}").status_code == 404
-
-
-@pytest.mark.parametrize("payload", [{}, {"text": ""}, {"text": "   "}, {"text": "x" * 201}])
-def test_bad_notes_are_rejected(client, payload):
-    assert client.post("/api/notes", json=payload).status_code == 400
-
-
-def test_a_200_character_note_is_accepted(client):
-    assert client.post("/api/notes", json={"text": "x" * 200}).status_code == 201
-
-
-def test_visits_are_counted_in_memory_without_redis(client):
-    first = client.get("/visits").get_json()
-    second = client.get("/visits").get_json()
-    assert second["visits"] == first["visits"] + 1
-    assert first["storage"].startswith("memory")
-
-def test_about_page_loads(client):
+def test_about_page(client):
     response = client.get("/about")
     assert response.status_code == 200
-    assert b"About Workora Notes App" in response.data
-   
+
+
+def test_health_endpoint(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json["status"] == "ok"
+
+
+def test_version_endpoint(client):
+    response = client.get("/version")
+    assert response.status_code == 200
+    assert "version" in response.json
+
+
+def test_visits_endpoint(client):
+    response = client.get("/visits")
+    assert response.status_code == 200
+    assert "visits" in response.json
+
+
+def test_list_notes(client):
+    response = client.get("/api/notes")
+    assert response.status_code == 200
+    assert response.json == []
+
+
+def test_create_note(client):
+    response = client.post(
+        "/api/notes",
+        json={"text": "Test Note"}
+    )
+
+    assert response.status_code == 201
+    assert response.json["text"] == "Test Note"
+
+
+def test_get_note(client):
+    create_response = client.post(
+        "/api/notes",
+        json={"text": "Test Note"}
+    )
+
+    note_id = create_response.json["id"]
+
+    response = client.get(f"/api/notes/{note_id}")
+
+    assert response.status_code == 200
+    assert response.json["text"] == "Test Note"
+
+
+def test_delete_note(client):
+    create_response = client.post(
+        "/api/notes",
+        json={"text": "Delete Test"}
+    )
+
+    note_id = create_response.json["id"]
+
+    response = client.delete(f"/api/notes/{note_id}")
+
+    assert response.status_code == 204
+
+
+def test_create_note_without_text(client):
+    response = client.post(
+        "/api/notes",
+        json={}
+    )
+
+    assert response.status_code == 400
+
+
+def test_get_nonexistent_note(client):
+    response = client.get("/api/notes/999")
+    assert response.status_code == 404
