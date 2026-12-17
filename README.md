@@ -1,6 +1,8 @@
 
 # Workora Notes App
 
+![Workora CI](https://github.com/Aathilathakshin/workora-devops/actions/workflows/ci.yml/badge.svg)
+
 A simple Flask-based Notes Application developed as part of the Workora DevOps internship task.
 
 ## Features
